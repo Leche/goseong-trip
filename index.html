@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고성 여행</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="고성 여행">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("fonts/Pretendard-Regular.otf") format("opentype")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("fonts/Pretendard-SemiBold.otf") format("opentype")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("fonts/Pretendard-Bold.otf") format("opentype")}
+
+/* 레이아웃: 카카오톡 탭 구조 — 화면마다 상단 큰 제목, 하단 고정 탭바 4개. 값은 KakaoTalk DS(TalkColorSet·CornerRadius) */
+:root{
+  --page:#F5F5F5; --card:#FFFFFF; --bar:rgba(255,255,255,.94);
+  --ink:#191919; --ink-2:#595959; --ink-3:#767676; --ink-4:#B2B2B2; --tab-off:#949494;
+  --line:rgba(0,0,0,.10); --line-2:rgba(0,0,0,.06); --fill:rgba(0,0,0,.06); --press:rgba(0,0,0,.04); --box:#CCCCCC;
+  --yellow:#FEE500; --on-yellow:#191919; --selected:#191919; --on-selected:#FFFFFF;
+  --red:#F4551E; --red-soft:rgba(244,85,30,.10); --blue:#0A73DC; --blue-soft:rgba(10,115,220,.10); --green:#05AC36; --green-soft:rgba(5,172,54,.10);
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;
+  --r-chip:9999px; --r-btn:12px; --r-sm:8px; --r-card:16px; --r-hero:20px; --r-badge:4px;
+  --tabbar:54px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#080808; --card:#202020; --bar:rgba(20,20,20,.94);
+  --ink:#F2F2F2; --ink-2:#C9C9C9; --ink-3:#A6A6A6; --ink-4:#7C7C7C; --tab-off:#828282;
+  --line:rgba(255,255,255,.14); --line-2:rgba(255,255,255,.08); --fill:rgba(255,255,255,.10); --press:rgba(255,255,255,.08); --box:#5D5D5D;
+  --selected:#F2F2F2; --on-selected:#080808;
+  --red:#FF7849; --red-soft:rgba(255,120,73,.14); --blue:#49A8F8; --blue-soft:rgba(73,168,248,.14); --green:#33B85A; --green-soft:rgba(51,184,90,.14);
+  color-scheme:dark}}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 24px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--page)}
+.wrap{max-width:560px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+svg.i{width:16px;height:16px;flex:none}
+h1,h2,h3,p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* 화면 상단 — 카카오톡 탭 제목 */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--page);margin-inline:-16px;padding:14px 16px 10px}
+.nav h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.nav .sub{font-size:13px;color:var(--ink-3);font-weight:600;margin-top:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:10px 16px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 13px;border-radius:var(--r-chip);background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center}
+.chip[aria-selected="true"]{background:var(--selected);border-color:var(--selected);color:var(--on-selected)}
+
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.view>*{min-width:0}
+.card{background:var(--card);border-radius:var(--r-card);padding:18px}
+.card.flush{padding:0;overflow:hidden}
+.sec-title{font-size:17px;font-weight:700}
+.sec-sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.label{font-size:12px;font-weight:600;color:var(--ink-3)}
+.muted{color:var(--ink-3)} .small{font-size:13px}
+.group-h{font-size:13px;font-weight:600;color:var(--ink-3);padding:8px 4px 0}
+
+/* 하단 탭바 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar-in{max-width:560px;margin:0 auto;height:var(--tabbar);display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--tab-off);font-size:10px;font-weight:600;position:relative;-webkit-user-select:none;user-select:none}
+.tab svg{width:26px;height:26px}
+.tab .body{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tab .keep{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab .detail{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab .detail-fill{fill:currentColor;stroke:none}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"] .body{fill:currentColor}
+.tab[aria-selected="true"] .detail{stroke:var(--card)}
+.tab[aria-selected="true"] .detail-fill{fill:var(--card)}
+.tab:active svg{transform:scale(.94)}
+.tbadge{position:absolute;top:5px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:var(--r-btn);font-size:15px;font-weight:600}
+.btn-primary{background:var(--yellow);color:var(--on-yellow)}
+.btn-gray{background:var(--fill);color:var(--ink)}
+.btn:active{box-shadow:inset 0 0 0 100px var(--press)}
+.btn.block{width:100%}
+.link{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 11px;border-radius:var(--r-sm);background:var(--fill);font-size:13px;font-weight:600;color:var(--ink)}
+.link svg{width:9px;height:9px;color:var(--ink-3)}
+.link:active{box-shadow:inset 0 0 0 100px var(--press)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:var(--r-badge);font-size:11px;font-weight:700;background:var(--fill);color:var(--ink-2);white-space:nowrap}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.blue{background:var(--blue-soft);color:var(--blue)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.dim{color:var(--ink-3)}
+
+/* 지금 카드 */
+.now{border-radius:var(--r-hero);padding:20px}
+.now-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.dot.idle{background:var(--ink-4)}
+.now-t{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.01em;text-wrap:balance}
+.now-d{font-size:14px;color:var(--ink-2);margin-top:4px}
+.next{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2);font-size:14px}
+.next b{font-weight:600}
+.next .when{margin-left:auto;color:var(--ink-3);font-size:13px;white-space:nowrap}
+.now-actions{display:flex;gap:8px;margin-top:16px}
+.now-actions .btn{flex:1}
+
+.notice{display:grid;gap:10px}
+.notice li{display:flex;gap:8px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.notice svg{width:18px;height:18px;color:var(--red);margin-top:1px}
+
+/* 날씨·타임라인 */
+.wx{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.wx svg{width:26px;height:26px;color:var(--ink-2)}
+.wx-t{font-size:15px;font-weight:600}
+.wx-s{font-size:13px;color:var(--ink-3)}
+.wx-temp{margin-left:auto;font-size:17px;font-weight:700;white-space:nowrap}
+.tl{padding:6px 18px 8px}
+.ev{display:grid;grid-template-columns:44px 14px 1fr;column-gap:10px}
+.ev time{font-size:14px;font-weight:600;padding-top:15px;font-variant-numeric:tabular-nums}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line-2)}
+.ev:first-child .rail::before{top:20px}
+.ev:last-child .rail::before{bottom:auto;height:20px}
+.rail i{position:absolute;left:1px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--box)}
+.ev.key .rail i{border-color:var(--ink);background:var(--ink)}
+.ev.opt .rail i{border-style:dashed}
+.ev.cur .rail i{background:var(--yellow);border-color:var(--on-yellow);width:14px;height:14px;left:0;top:18px}
+.ev-b{padding:14px 0;border-bottom:1px solid var(--line-2);min-width:0}
+.ev:last-child .ev-b{border-bottom:0}
+.ev-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ev-h h3{font-size:15px;font-weight:600}
+.ev-b p{font-size:13px;color:var(--ink-2);margin-top:3px}
+.ev.past time,.ev.past .ev-h h3{color:var(--ink-3)}
+.ev.past .ev-b p{color:var(--ink-4)}
+.ev.cur time{font-weight:700}
+.opts{display:grid;gap:6px;margin-top:10px}
+.optrow{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:var(--r-btn);background:var(--fill);font-size:14px}
+.optrow span{flex:1;min-width:0}
+.optrow .link{background:var(--card)}
+
+details{background:var(--card);border-radius:var(--r-card)}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;width:12px;height:12px;color:var(--ink-3);transition:transform .2s;flex:none}
+details[open] .chev{transform:rotate(180deg)}
+.dbody{padding:0 18px 18px}
+.plist{display:grid;gap:12px}
+.plist li{display:grid;gap:2px;font-size:14px}
+.plist b{font-weight:600}
+.plist span{color:var(--ink-2)}
+
+/* 장소 */
+.place h3{font-size:16px;font-weight:600}
+.place .meta{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;font-size:13px;margin-top:8px}
+.kv dt{color:var(--ink-3)} .kv dd{margin:0;color:var(--ink-2)}
+dl{margin:0}
+.desc{font-size:14px;color:var(--ink-2);margin-top:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cmp div{background:var(--fill);border-radius:var(--r-btn);padding:12px;font-size:13px;color:var(--ink-2)}
+.cmp b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+.rule{margin-top:10px;font-size:13px;font-weight:600}
+
+/* 숙소 */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.fact{background:var(--fill);border-radius:var(--r-btn);padding:10px 4px;text-align:center}
+.fact b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.fact span{font-size:11px;color:var(--ink-3)}
+.rows{display:grid;gap:10px;margin-top:14px;font-size:14px}
+.rows li{display:grid;grid-template-columns:64px 1fr;gap:8px}
+.rows .k{color:var(--ink-3);font-size:13px;padding-top:1px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:12px;font-size:13px;font-weight:600}
+.route span{background:var(--fill);border-radius:var(--r-sm);padding:6px 9px}
+.route svg{width:8px;height:8px;color:var(--ink-4)}
+.fac{border-top:1px solid var(--line-2);border-radius:0}
+.fac:first-child{border-top:0}
+.fac summary{padding:14px 18px}
+.floor{font-size:11px;font-weight:700;color:var(--ink-2);background:var(--fill);border-radius:var(--r-badge);height:20px;min-width:26px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fac-n{font-size:15px;font-weight:600}
+.fac-h{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.fac .dbody{padding:0 18px 16px 54px;font-size:14px;color:var(--ink-2)}
+.price{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.price b{font-variant-numeric:tabular-nums}
+.price.total{border-top:1px solid var(--line-2);margin-top:4px;padding-top:10px;font-weight:700}
+.phone{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line-2)}
+.phone:first-of-type{border-top:0}
+.phone div{flex:1;min-width:0}
+.phone b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.phone .btn{height:36px;padding:0 12px;font-size:13px}
+
+/* 준비물 */
+.prog{display:flex;align-items:baseline;gap:8px}
+.prog b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:4px;background:var(--fill);margin-top:12px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#FEE500,#FEC600);border-radius:4px;transition:width .3s}
+.ck{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line-2);cursor:pointer;font-size:15px}
+.ck:first-of-type{border-top:0}
+.ck input{position:absolute;opacity:0;pointer-events:none}
+.box{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--box);flex:none;display:grid;place-items:center}
+.box svg{width:22px;height:22px;color:var(--on-yellow);opacity:0}
+.ck input:checked+.box{background:var(--yellow);border:1px solid var(--yellow)}
+.ck input:checked+.box svg{opacity:1}
+.ck input:checked~.ck-t{color:var(--ink-3);text-decoration:line-through}
+.ck input:focus-visible+.box{outline:2px solid var(--blue);outline-offset:2px}
+.ck-t{flex:1;min-width:0}
+.ck-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ck-n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.done{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:var(--r-btn);background:var(--fill);font-size:14px;font-weight:600}
+.done .box{background:var(--yellow);border:0}
+.done .box svg{opacity:1}
+.confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.confirm .btn{height:36px;font-size:13px;padding:0 12px}
+.budget li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line-2);font-size:14px}
+.budget li:first-child{border-top:0}
+.budget b{font-weight:600;font-variant-numeric:tabular-nums}
+.total-n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 12px}
+
+.foot{font-size:12px;color:var(--ink-3);padding:4px 4px 0;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:50;white-space:nowrap}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 10 10"><path d="M2.4 1.2 6.2 5 2.4 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 10 10"><path d="M9 2.8 5 6.8 1 2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12.25 11.9v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12.25" cy="8.55" r="1.02" fill="currentColor"/><circle cx="12.25" cy="12.25" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 22 22"><path fill="currentColor" fill-rule="evenodd" d="M17.222 8.344 15.89 7.011l-6.483 6.482-3.334-3.334-1.296 1.296 4.667 4.667h.001l7.778-7.778Z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 25 24"><path d="M6.85 3.21c.68-.54 1.7-.4 2.21.33l2.35 3.36c.43.62.35 1.46-.19 1.99l-1.2 1.17c.53.94 1.3 1.85 2.1 2.67.82.8 1.72 1.57 2.67 2.1l1.17-1.2a1.56 1.56 0 0 1 1.98-.19l3.36 2.35c.74.51.88 1.53.33 2.22-1.35 1.72-3.1 3.5-5.54 3.05-3.1-.57-5.7-2.21-7.790-4.27l-.2-.19C6 14.45 4.37 11.85 3.8 8.75 3.35 6.31 5.12 4.57 6.85 3.21Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M12.34 3.36c3.31.16 6.08 2.64 6.22 5.87 2.38.84 4.17 2.930 4.18 5.5v.01c-.01 3.32-2.97 5.82-6.39 5.9H7.69c-3.44-.05-6.42-2.55-6.42-5.88a1 1 0 0 1 2 0c0 2.03 1.9 3.88 4.51 3.88h8.52c2.58-.06 4.440-1.9 4.44-3.9l-.01-.17c-.08-1.67-1.43-3.17-3.41-3.62l-.86-.19.09-.88c.01-.14.02-.26.02-.38l-.01-.21c-.12-2.13-2.04-3.93-4.55-3.94-1.77 0-3.25.9-4.01 2.18-.87-.13-1.72.04-2.27.19.82-2.56 3.37-4.36 6.28-4.37h.33Z"/><path fill="currentColor" d="M1.27 14.76c0-3.36 3.03-5.88 6.51-5.88 1.96 0 3.75.79 4.96 2.07a1 1 0 0 1-1.46 1.37c-.81-.86-2.07-1.44-3.5-1.44-2.61 0-4.51 1.85-4.51 3.88a1 1 0 0 1-2 0Z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <!-- 일정 -->
+  <section class="view" id="schedule" aria-labelledby="h-schedule">
+    <header class="nav"><p class="sub">12월 2일(수) – 3일(목) · 어른 2 · 아이 2</p><h1 id="h-schedule">고성 · 속초 1박 2일</h1></header>
+    <div class="card now" id="now" aria-live="polite"></div>
+
+    <div class="card">
+      <h2 class="sec-title">출발 전 확인할 것</h2>
+      <ul class="notice" style="margin-top:12px">
+        <li><svg class="i"><use href="#i-info"/></svg><span>실내풀(인도어풀)은 12월 4일부터 정상 운영 예정이라는 공지가 있었어요. 여행 기간에는 못 쓸 수 있어요.</span></li>
+        <li><svg class="i"><use href="#i-info"/></svg><span>야외풀·사우나 운영과 법인 예약 무료 혜택은 체크인할 때 프런트에 물어봐요.</span></li>
+        <li><svg class="i"><use href="#i-info"/></svg><span>백촌막국수는 이전·휴무 정보가 섞여 있어요. 목요일에 가기 전에 최신 지도로 확인해요.</span></li>
+      </ul>
+    </div>
+
+    <div class="chips" role="tablist" aria-label="날짜" style="padding-top:4px">
+      <button class="chip" role="tab" data-day="0">첫째 날 · 12.2 수</button>
+      <button class="chip" role="tab" data-day="1">둘째 날 · 12.3 목</button>
+    </div>
+    <div class="card flush" id="day"></div>
+
+    <details>
+      <summary><span class="sec-title">일정이 어긋나면</span><svg class="chev"><use href="#i-down"/></svg></summary>
+      <div class="dbody">
+        <ul class="plist">
+          <li><b>첫날 늦어질 때</b><span>청간정과 시장 중 하나를 빼고 15시 체크인부터 맞춰요.</span></li>
+          <li><b>비가 오거나 바람이 셀 때</b><span>야외 산책 대신 실내 전시를 보거나 객실에서 쉬어요.</span></li>
+          <li><b>백촌막국수 대기가 길 때</b><span>30분이 넘으면 동루골막국수로 가요.</span></li>
+          <li><b>아이들이 피곤할 때</b><span>국립산악박물관은 빼고 바로 출발해요.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="foot">날씨는 12월 1일 오후에 본 예보예요. 바닷가 강풍·높은 파도와 산길 결빙을 조심해요. 일출 07:25, 일몰 17:05 무렵.
+      <div class="links"><a class="link" href="https://www.weather.go.kr/" target="_blank" rel="noopener">기상청 최신 예보<svg class="i"><use href="#i-chev"/></svg></a></div></div>
+  </section>
+
+  <!-- 맛집·구경 -->
+  <section class="view" id="places" aria-labelledby="h-places" hidden>
+    <header class="nav"><h1 id="h-places">맛집·구경</h1>
+      <div class="chips" role="tablist" aria-label="장소 종류">
+        <button class="chip" role="tab" data-filter="all">전체</button>
+        <button class="chip" role="tab" data-filter="food">식당·카페</button>
+        <button class="chip" role="tab" data-filter="in">실내 구경</button>
+        <button class="chip" role="tab" data-filter="out">야외 구경</button>
+      </div>
+    </header>
+    <div class="card" data-kind="food">
+      <h2 class="sec-title">목요일 점심, 백촌과 동루골 중 하나</h2>
+      <div class="cmp">
+        <div><b>백촌막국수</b>동치미 막국수로 유명해요. 대기가 길 수 있어요.</div>
+        <div><b>동루골막국수</b>담백한 순메밀. 수육·메밀전병 등 메뉴가 다양해요.</div>
+      </div>
+      <p class="rule">백촌 대기가 30분을 넘으면 동루골로 가요.</p>
+    </div>
+    <div id="placeList" class="view"></div>
+    <p class="foot">메뉴·가격·영업시간은 이전에 조사한 내용이에요. 가기 전에 지도 앱에서 한 번 더 확인해요. 구경거리는 6살·4살 아이 기준으로 하루 1~2곳이면 충분해요.</p>
+  </section>
+
+  <!-- 숙소 -->
+  <section class="view" id="stay" aria-labelledby="h-stay" hidden>
+    <header class="nav"><h1 id="h-stay">숙소</h1></header>
+    <div class="card">
+      <p class="label">그랜드 켄싱턴 설악비치 · 오션 스위트</p>
+      <h2 class="sec-title" style="font-size:19px;margin-top:2px">강원 고성군 중앙로 650</h2>
+      <p class="sec-sub">일반 켄싱턴리조트와 다른 곳이에요.</p>
+      <div class="facts">
+        <div class="fact"><b>15:00</b><span>체크인</span></div>
+        <div class="fact"><b>11:00</b><span>체크아웃</span></div>
+        <div class="fact"><b>56평</b><span>184㎡</span></div>
+        <div class="fact"><b>4인</b><span>최대 6인</span></div>
+      </div>
+      <ul class="rows">
+        <li><span class="k">구성</span><span>침실 2(킹 1 + 더블 2) · 욕실 2 · 오션뷰 자쿠지 · 거실·다이닝 · 테라스</span></li>
+        <li><span class="k">있는 것</span><span>냉장고 · 전자레인지 · 캡슐커피 · 전기포트 · 식기·수저 · 샴푸·바디워시 · 수건 · 가운</span></li>
+        <li><span class="k">챙길 것</span><span>칫솔·치약</span></li>
+        <li><span class="k">빌릴 것</span><span>침대 가드 · 발판 · 어린이 변기 커버 (선착순)</span></li>
+        <li><span class="k">모르는 것</span><span>본격적인 취사가 되는지</span></li>
+      </ul>
+      <div class="links">
+        <a class="link" href="https://naver.me/GHL48GpR" target="_blank" rel="noopener">네이버 지도<svg class="i"><use href="#i-chev"/></svg></a>
+        <a class="link" href="https://www.kensington.co.kr/rgk/room_info/detail?idx=1193" target="_blank" rel="noopener">객실 사진·평면도<svg class="i"><use href="#i-chev"/></svg></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">연락처</h2>
+      <div style="margin-top:6px">
+        <div class="phone"><div><p class="label">프런트</p><b>033-633-0901</b></div><a class="btn btn-primary" href="tel:0336330901"><svg class="i"><use href="#i-call"/></svg>전화</a><button class="btn btn-gray" data-copy="033-633-0901">복사</button></div>
+        <div class="phone"><div><p class="label">통합예약실</p><b>1670-7460</b></div><a class="btn btn-gray" href="tel:16707460">전화</a><button class="btn btn-gray" data-copy="1670-7460">복사</button></div>
+        <div class="phone"><div><p class="label">더 스파 by CLARI</p><b>033-633-0907</b></div><a class="btn btn-gray" href="tel:0336330907">전화</a><button class="btn btn-gray" data-copy="033-633-0907">복사</button></div>
+      </div>
+      <div class="links"><a class="link" href="#prep" data-goto="prep" data-anchor="ask">프런트에 물어볼 것 보기<svg class="i"><use href="#i-chev"/></svg></a></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">첫날 리조트 안 동선</h2>
+      <div class="route" id="route"></div>
+      <p class="sec-sub" style="margin-top:10px">층 정보는 이전 공식 안내 기준이에요. 통로와 개방 여부는 체크인할 때 확인해요.</p>
+    </div>
+
+    <p class="group-h">시설 · 운영시간은 이전 조사 기준</p>
+    <div class="card flush" id="facList"></div>
+
+    <div class="card">
+      <h2 class="sec-title">수영장·사우나 요금</h2>
+      <div style="margin-top:10px">
+        <div class="price"><span>성인 통합 이용권</span><b>59,900원 × 2</b></div>
+        <div class="price"><span>어린이(36개월~만 12세)</span><b>29,900원 × 2</b></div>
+        <div class="price total"><span>4인 합계</span><b>179,600원</b></div>
+      </div>
+      <p class="desc">오션 스위트 회원은 4인 1박 1회 무료라고 조사됐어요. 카카오 법인 예약에도 적용되는지는 아직 몰라요.</p>
+      <ul class="notice" style="margin-top:14px">
+        <li><svg class="i"><use href="#i-info"/></svg><span>아이들은 고온 건식·습식 사우나를 피하고, 부모가 번갈아 이용해요.</span></li>
+        <li><svg class="i"><use href="#i-info"/></svg><span>객실 자쿠지도 뜨거운 물과 제트는 피하고 곁에서 지켜봐요.</span></li>
+        <li><svg class="i"><use href="#i-info"/></svg><span>아이가 열이 있거나 컨디션이 안 좋으면 물놀이는 쉬어요.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 준비물 -->
+  <section class="view" id="prep" aria-labelledby="h-prep" hidden>
+    <header class="nav"><h1 id="h-prep">준비물</h1></header>
+    <div class="card">
+      <div class="prog"><b id="pCount">0 / 34</b><span class="muted small" id="pPct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="준비물 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pBar"></div></div>
+      <p class="sec-sub" style="margin-top:10px">체크는 이 폰에 저장돼요.</p>
+      <div class="done" id="done" hidden><span class="box"><svg class="i"><use href="#i-check"/></svg></span>다 챙겼어요. 조심히 다녀와요!</div>
+    </div>
+    <div id="ckList" class="view"></div>
+    <div class="card"><div id="resetWrap"></div></div>
+
+    <div class="card">
+      <p class="label">숙박비·부대시설 빼고 예상 경비</p>
+      <p class="total-n">360,000원</p>
+      <ul class="budget">
+        <li><span>주유비</span><b>65,000원</b></li>
+        <li><span>통행료</span><b>25,000원</b></li>
+        <li><span>첫날 점심</span><b>65,000원</b></li>
+        <li><span>시장 포장 저녁</span><b>60,000원</b></li>
+        <li><span>아침 간편식</span><b>20,000원</b></li>
+        <li><span>둘째 날 점심</span><b>65,000원</b></li>
+        <li><span>카페</span><b>30,000원</b></li>
+        <li><span>간식·예비비</span><b>30,000원</b></li>
+      </ul>
+      <p class="sec-sub" style="margin-top:10px">계획용 예산이에요. 유료 관람·조식·수영장은 따로예요.</p>
+    </div>
+    <p class="foot">2026년 12월 2일에 정리했어요. 영업시간·요금·예보는 이전에 조사한 내용이라 바뀌었을 수 있어요.</p>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="메뉴">
+  <div class="tabbar-in" role="tablist">
+    <button class="tab" role="tab" data-view="schedule" aria-controls="schedule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="body" x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path class="keep" d="M8 3v3.5M16 3v3.5"/><path class="detail" d="M7.5 11h9M7.5 15h5"/></svg>일정</button>
+    <button class="tab" role="tab" data-view="places" aria-controls="places">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 21s-7-6.1-7-11.4A7 7 0 0 1 19 9.6C19 14.9 12 21 12 21Z"/><circle class="detail" cx="12" cy="9.6" r="2.4"/></svg>맛집·구경</button>
+    <button class="tab" role="tab" data-view="stay" aria-controls="stay">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M3.8 10.4 12 3.8l8.2 6.6v8.6a1.5 1.5 0 0 1-1.5 1.5H5.3a1.5 1.5 0 0 1-1.5-1.5Z"/><path class="detail" d="M9.8 20.4v-5h4.4v5"/></svg>숙소</button>
+    <button class="tab" role="tab" data-view="prep" aria-controls="prep">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="keep" d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7"/><rect class="body" x="3.5" y="7" width="17" height="13.5" rx="3"/><path class="detail" d="m8.8 13.6 2.2 2.2 4.2-4.2"/></svg>준비물<span class="tbadge" id="tbadge" hidden></span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var NAVER = function(q){ return "https://map.naver.com/p/search/" + encodeURIComponent(q); };
+var M = {
+  sundubu:"https://naver.me/xWI2duqg", hotel:"https://naver.me/GHL48GpR", baekchon:"https://naver.me/xRhEHwP6",
+  dongrugol:"https://naver.me/IDkj6tAF", tacit:"https://naver.me/x1Vv9Jmr",
+  museumx:NAVER("속초 뮤지엄엑스"), alive:NAVER("속초 얼라이브하트"), market:NAVER("속초관광수산시장"),
+  cheonggan:NAVER("고성 청간정"), mountain:NAVER("국립산악박물관"), bauzium:NAVER("바우지움 조각미술관"),
+  sokchomuseum:NAVER("속초시립박물관"), ayajin:NAVER("아야진해변")
+};
+
+var DAYS = [
+  { date:2, wx:{t:"흐림", temp:"2° / 12°", s:"강수확률 30% 안팎 · 야외 산책을 먼저"},
+    ev:[
+      {t:"08:00", n:"광교 출발", d:"휴게소 포함 3시간 반~4시간을 잡았어요. 실시간 내비를 보고 조정해요."},
+      {t:"09:30", n:"휴게소", d:"화장실·간식, 아이들 스트레칭. 경로에 있는 곳으로 골라요."},
+      {t:"11:30", n:"김영애할머니순두부", d:"맵지 않은 순두부. 14시에 영업이 끝나요.", b:"점심", map:M.sundubu},
+      {t:"12:20", n:"미디어아트 체험", k:"opt", d:"둘 중 한 곳만, 60분 안팎. 아이들이 피곤하면 건너뛰어요.", b:"선택",
+        opts:[["뮤지엄엑스",M.museumx],["얼라이브하트",M.alive]]},
+      {t:"13:40", n:"속초관광수산시장", d:"닭강정·오징어순대 등 저녁거리를 포장해요. 냉장 음식은 보냉백에.", map:M.market},
+      {t:"14:30", n:"청간정", k:"opt", d:"날씨와 시간이 괜찮으면 20분 산책. 늦으면 바로 숙소로.", b:"선택", map:M.cheonggan},
+      {t:"15:00", n:"그랜드 켄싱턴 체크인", k:"key", d:"모바일 사원증과 예약번호를 준비해요. 침대 가드·시설 운영·무료 혜택을 물어봐요.", map:M.hotel},
+      {t:"15:30", n:"오션가든 → 해변 → 패밀리 라운지", d:"해 지기 전에 야외부터. 바람이 세거나 파도가 높으면 해변은 빼요."},
+      {t:"16:30", n:"오션피니티 또는 사우나", k:"opt", d:"당일 운영과 법인 혜택이 확인될 때만. 아이들은 고온 사우나에 들어가지 않아요.", b:"선택"},
+      {t:"17:30", n:"객실에서 쉬고 목욕", d:"아이들은 미지근한 물로 짧게, 어른이 곁에서 지켜봐요. 자쿠지 제트는 꺼요."},
+      {t:"18:30", n:"오션뷰 거실에서 저녁", d:"시장에서 포장한 음식과 간편식."},
+      {t:"20:00", n:"가족 자유시간", d:"아이들과 놀다가 21시 전후로 재워요."}
+    ]},
+  { date:3, wx:{t:"비 올 수 있음", temp:"9° / 13°", s:"강수량 5mm 안팎 · 실내와 카페 위주"},
+    ev:[
+      {t:"07:25", n:"객실에서 일출 보기", d:"흐리면 바다 구경으로 대신해요. 일출 시각은 예상이에요."},
+      {t:"08:00", n:"아침 식사", d:"빵·우유·과일, 또는 로리아 조식(포함인지 확인)."},
+      {t:"09:00", n:"객실·부대시설에서 쉬기", d:"부모가 번갈아 사우나를 써도 좋아요."},
+      {t:"10:00", n:"막국수 대기 확인", d:"백촌막국수 최신 주소와 원격 줄서기가 되는지 확인해요.", links:[["테이블링","https://www.tabling.co.kr/restaurant/8027"]]},
+      {t:"11:00", n:"체크아웃", k:"key", d:"짐을 정리해 차에 실어요.", map:M.hotel},
+      {t:"11:20", n:"막국수 점심", d:"백촌 대기가 30분을 넘으면 동루골로 가요.", b:"점심",
+        opts:[["백촌막국수",M.baekchon],["동루골막국수",M.dongrugol]]},
+      {t:"12:30", n:"태시트 TACIT", d:"오션뷰 카페. 라떼와 휘낭시에. 붐비면 포장해요.", b:"카페", map:M.tacit},
+      {t:"13:30", n:"국립산악박물관", d:"실내 전시 40~60분. 나이 제한이 있는 체험은 빼요.", map:M.mountain},
+      {t:"14:40", n:"광교로 출발", d:"산길 비·결빙과 퇴근길 교통을 확인해요."},
+      {t:"18:30", n:"집 도착 목표", k:"key", d:"길 상황과 아이들 컨디션에 따라 달라져요."}
+    ]}
+];
+
+var PLACES = [
+  {kind:"food", n:"김영애할머니순두부 본점", tag:"첫째 날 점심", addr:"속초시 원암학사평길 183", hours:"07:00–14:00 · 수·목 영업", price:"국산콩 순두부 13,000원", d:"순한 메뉴라 아이들도 잘 먹어요. 매장 앞에 주차할 수 있다고 안내돼 있어요.", links:[["네이버 지도",M.sundubu]]},
+  {kind:"food", n:"백촌막국수", tag:"둘째 날 점심", addr:"고성군 토성면 동해대로 5264 (새 주소로 조사됨)", hours:"10:00–17:00 · 화·수 휴무", price:"메밀국수 13,000원 · 편육 소 25,000원", d:"이전했다는 정보가 있어요. 원격 줄서기가 되는지 다시 확인해요.", links:[["네이버 지도",M.baekchon],["테이블링","https://www.tabling.co.kr/restaurant/8027"],["새 매장 검색",NAVER("백촌막국수 아야진점")]]},
+  {kind:"food", n:"동루골막국수", tag:"둘째 날 대안", addr:"고성군 성대로 188", hours:"10:00–17:00 · 수·목 영업", price:"막국수 12,000원 · 수육 30,000원 · 메밀전병", d:"전용 주차장이 있다고 안내돼 있어요.", links:[["네이버 지도",M.dongrugol]]},
+  {kind:"food", n:"태시트 TACIT", tag:"둘째 날 카페", addr:"고성 청간해변 근처", hours:"10:00–18:30", price:"태시트 라떼 약 6,000원 · 휘낭시에 약 3,000원", d:"주차와 좌석은 가서 확인해요.", links:[["네이버 지도",M.tacit]]},
+  {kind:"in", n:"뮤지엄엑스", tag:"첫째 날 선택", dur:"실내 · 60~90분", hours:"10:00–18:00", price:"성인 23,000원 · 소인 19,000원 (어린이 나이 기준 확인)", d:"직접 움직이며 보는 미디어아트 전시.", links:[["네이버 지도",M.museumx],["공식 안내","https://www.museumx.co.kr/info"]]},
+  {kind:"in", n:"얼라이브하트", tag:"첫째 날 선택", dur:"실내 · 60분", hours:"10:00–18:00", price:"1인 12,000원", d:"착시 사진 체험. 순두부집 근처예요. 다이나믹메이즈는 키·나이 제한을 확인해요.", links:[["네이버 지도",M.alive]]},
+  {kind:"in", n:"국립산악박물관", tag:"둘째 날", dur:"실내 · 40~60분", hours:"09:00–18:00 · 월요일 휴관", price:"관람·주차 무료", d:"아이들은 일반 전시 위주로. 고산체험은 10세 이상이라 이번엔 빼요.", links:[["네이버 지도",M.mountain]]},
+  {kind:"in", n:"바우지움 조각미술관", tag:"여유 있으면", dur:"실내외 · 60분", hours:"10:00–18:00", price:"성인 13,000원 · 36개월 이상 유아 5,000원", d:"건축·조각·정원을 함께 보는 곳.", links:[["네이버 지도",M.bauzium],["공식 안내","https://www.bauzium.co.kr/blank-8"]]},
+  {kind:"in", n:"속초시립박물관", tag:"여유 있으면", dur:"실내외 · 60분", hours:"동절기 09:00–17:00", d:"실향민문화촌, 옛 속초역, 전통 가옥.", links:[["네이버 지도",M.sokchomuseum]]},
+  {kind:"in", n:"속초관광수산시장", tag:"첫째 날", dur:"실내외 · 30~40분", d:"저녁거리 포장. 주차와 붐비는 시간을 고려해요.", links:[["네이버 지도",M.market]]},
+  {kind:"out", n:"청간정", tag:"첫째 날 선택", dur:"야외 · 20~30분", price:"무료 · 공영주차장", d:"동해 전망과 소나무. 계단이 있고 바람이 세니 조심해요.", links:[["네이버 지도",M.cheonggan]]},
+  {kind:"out", n:"아야진해변", tag:"여유 있으면", dur:"야외 · 20~30분", d:"가족사진, 짧은 산책. 파도가 높은 날은 물가와 방파제에 가지 않아요.", links:[["네이버 지도",M.ayajin]]}
+];
+
+var ROUTE = ["프런트","객실","2F 오션가든","해변","1F 패밀리 라운지","운영 중인 풀·사우나","객실에서 저녁"];
+
+var FAC = [
+  {f:"1F", n:"인도어풀", h:"06:30–21:00", s:["12/4부터 운영 예정","red"], d:"실내 온수풀 32~34℃, 어린이풀 수심 약 45cm. 여행 기간에 쓸 수 있는지 다시 확인해요.", l:"https://www.kensington.co.kr/rgk/sub_facilities/detail?idx=1028"},
+  {f:"1F", n:"오션피니티", h:"10:00–21:00", s:["겨울 운영 확인","red"], d:"야외 온수풀 32~34℃, 수심 1m. 12~13시 휴식, 18시 이후는 성인 전용으로 조사됐어요. 아이 구명조끼와 입장 규정을 확인해요.", l:"https://www.kensington.co.kr/rgk/sub_facilities/detail?idx=1029"},
+  {f:"B1", n:"사우나", h:"06:30–21:00", s:["어린이 입장 확인","red"], d:"수영장과 통합 이용권이에요. 남녀 구분과 아이 입장 조건을 물어봐요. 아이들은 고온 사우나·뜨거운 온탕을 피해요.", l:"https://www.kensington.co.kr/rgk/sub_facilities/detail?idx=1031"},
+  {f:"1F", n:"풀사이드 바", h:"13:00–20:00", s:["운영 확인","red"], d:"수영장 점검 때문에 영업하는지 물어봐요."},
+  {f:"2F", n:"오션가든", h:"24시간", s:["추천","green"], d:"바다가 보이는 정원. 날씨가 괜찮은 첫날 해 지기 전에 가요."},
+  {f:"1F", n:"패밀리 라운지", h:"10:00–21:00", s:["추천","green"], d:"라이브러리와 라이프스타일 숍. 놀이기구가 있는 키즈카페는 아니에요."},
+  {f:"1F", n:"로리아", h:"조식 07:00–10:30 · 석식 18:00–21:00", s:["조식 포함 확인",""], d:"평일 조식 단품은 약 39,900원부터로 조사됐어요. 어린이 메뉴와 마지막 입장 시간을 확인해요."},
+  {f:"B1", n:"더 스파 by CLARI", h:"10:00–22:00", s:["예약 필요","blue"], d:"일부 프로그램은 12월 17일까지 30% 할인으로 조사됐어요. 문의 033-633-0907."},
+  {f:"1F", n:"더 라운지", h:"10:00–20:00", s:["운영 확인",""], d:"로비 카페."},
+  {f:"B1", n:"피트니스", h:"24시간", s:["운영 확인",""], d:"운동복과 운동화를 챙겨요. 아이 이용 조건은 따로 물어봐요."},
+  {f:"B1", n:"라군풀", h:"10:00–21:00", s:["6~9월만 운영","dim"], d:"이번 여행에서는 빼요."}
+];
+
+var CHECK = [
+  {g:"예약·필수품", items:[[0,"모바일 사원증"],[1,"예약 확정 문자·예약번호"],[2,"신분증·운전면허증"],[3,"지갑·카드"]]},
+  {g:"옷·방한", items:[[4,"패딩·기모 바지"],[5,"모자·장갑·목도리"],[6,"아이들 여벌 옷 각 2벌"],[7,"속옷·양말·잠옷"],[8,"우산·여벌 신발"]]},
+  {g:"세면·상비약", items:[[9,"칫솔·치약 4인분"],[10,"아이 세면용품·보습제"],[11,"물티슈·휴지·비닐봉지"],[12,"해열제·체온계·먹는 약"],[13,"밴드·식염수"]]},
+  {g:"물놀이 · 운영 확인 후", items:[[14,"수영복·래시가드"],[15,"수영모"],[16,"구명조끼·암튜브"],[17,"아쿠아슈즈·방수 가방"]]},
+  {g:"간식·전자기기", items:[[18,"생수·우유·차에서 먹을 간식"],[19,"아침용 빵·과일·간편식"],[20,"보냉백·아이들 수저"],[21,"충전기·보조배터리"],[22,"아이패드·오프라인 영상·장난감"]]},
+  {g:"차량", items:[[23,"연료·타이어 상태"],[24,"겨울용 워셔액"],[25,"카시트 체결"],[26,"차량 담요"],[27,"교통·산길 결빙 확인"]]},
+  {g:"프런트에 물어볼 것", id:"ask", items:[[28,"카카오 법인 예약·관리비"],[29,"실내풀 대체 혜택·야외풀 운영"],[30,"사우나 어린이 입장·4인 무료 적용"],[31,"조식 포함 여부"],[32,"침대 가드·어린이 발판 요청"],[33,"주차장 진입·객실 자쿠지"]]}
+];
+var TOTAL = 34;
+
+var ic = function(id){ return '<svg class="i"><use href="#'+id+'"/></svg>'; };
+var linkHtml = function(label, url){ return '<a class="link" href="'+url+'" target="_blank" rel="noopener">'+label+ic("i-chev")+'</a>'; };
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+/* 시간 — 한국 시간 기준 */
+var KST = 9*3600e3;
+var at = function(day, hm){ var p = hm.split(":"); return Date.UTC(2026,11,day,+p[0],+p[1]) - KST; };
+var ALL = [];
+DAYS.forEach(function(D, di){ D.ev.forEach(function(e){ e.ms = at(D.date, e.t); e.di = di; ALL.push(e); }); });
+var TRIP_START = ALL[0].ms, TRIP_END = ALL[ALL.length-1].ms;
+
+function span(ms){
+  var m = Math.max(0, Math.round(ms/60000)), h = Math.floor(m/60); m = m%60;
+  if (h >= 24) return Math.floor(h/24)+"일 "+(h%24)+"시간";
+  return h ? (h+"시간"+(m ? " "+m+"분" : "")) : m+"분";
+}
+function current(now){
+  var cur = null, next = null;
+  for (var i = 0; i < ALL.length; i++){ if (ALL[i].ms <= now) cur = ALL[i]; else { next = ALL[i]; break; } }
+  return {cur:cur, next:next};
+}
+
+function renderNow(){
+  var now = Date.now(), el = $("#now"), c = current(now), h;
+  if (now < TRIP_START){
+    h = '<p class="now-k"><span class="dot idle"></span>출발까지</p>'
+      + '<p class="now-t num">'+span(TRIP_START-now)+'</p>'
+      + '<p class="now-d">12월 2일(수) 08:00 광교에서 출발해요. 첫 식사는 11:30 김영애할머니순두부예요.</p>'
+      + '<div class="now-actions"><button class="btn btn-primary" data-goto="prep">준비물 체크하기</button><button class="btn btn-gray" data-day-goto="0">첫째 날 일정</button></div>';
+  } else if (now > TRIP_END + 3*3600e3){
+    h = '<p class="now-k"><span class="dot idle"></span>12월 3일 저녁</p><p class="now-t">여행이 끝났어요</p><p class="now-d">고성·속초 1박 2일, 수고 많았어요.</p>';
+  } else {
+    var cur = c.cur, nx = c.next, go = (nx && nx.map) ? nx : (cur.map ? cur : null);
+    h = '<p class="now-k"><span class="dot"></span>지금 · '+cur.t+'</p><p class="now-t">'+cur.n+'</p><p class="now-d">'+cur.d+'</p>';
+    if (nx) h += '<div class="next"><span class="label">다음</span><b>'+nx.t+' '+nx.n+'</b><span class="when">'+span(nx.ms-now)+' 뒤</span></div>';
+    h += '<div class="now-actions">'
+      + (go ? '<a class="btn btn-primary" href="'+go.map+'" target="_blank" rel="noopener">'+(go===nx?'다음 장소 지도':'지도 열기')+'</a>' : '')
+      + '<button class="btn btn-gray" data-day-goto="'+cur.di+'">전체 일정</button></div>';
+  }
+  el.innerHTML = h;
+}
+
+var dayIdx = Date.now() >= at(3,"00:00") ? 1 : 0;
+function renderDay(){
+  var D = DAYS[dayIdx], now = Date.now(), c = current(now);
+  $$("[data-day]").forEach(function(b){ b.setAttribute("aria-selected", String(+b.dataset.day === dayIdx)); });
+  var h = '<div class="wx">'+ic("i-cloud")+'<div><p class="wx-t">'+D.wx.t+'</p><p class="wx-s">'+D.wx.s+'</p></div><p class="wx-temp num">'+D.wx.temp+'</p></div><ol class="tl">';
+  D.ev.forEach(function(e){
+    var cls = ["ev"];
+    if (e.k) cls.push(e.k);
+    var isCur = c.cur === e && now <= TRIP_END + 3*3600e3;
+    if (isCur) cls.push("cur"); else if (c.cur && e.ms < c.cur.ms) cls.push("past");
+    h += '<li class="'+cls.join(" ")+'"><time>'+e.t+'</time><span class="rail"><i></i></span><div class="ev-b"><div class="ev-h"><h3>'+e.n+'</h3>'
+      + (e.b ? '<span class="badge'+(e.k==="opt"?" dim":"")+'">'+e.b+'</span>' : '')
+      + (isCur ? '<span class="badge green">지금</span>' : '')
+      + '</div><p>'+e.d+'</p>';
+    if (e.opts) h += '<div class="opts">'+e.opts.map(function(o){ return '<div class="optrow"><span>'+o[0]+'</span>'+linkHtml("지도",o[1])+'</div>'; }).join("")+'</div>';
+    var ls = (e.map ? [["지도",e.map]] : []).concat(e.links||[]);
+    if (ls.length) h += '<div class="links">'+ls.map(function(l){ return linkHtml(l[0],l[1]); }).join("")+'</div>';
+    h += '</div></li>';
+  });
+  $("#day").innerHTML = h + '</ol>';
+}
+
+var filter = "all";
+function renderPlaces(){
+  $$("[data-filter]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.filter === filter)); });
+  $("[data-kind=food]").hidden = !(filter === "all" || filter === "food");
+  $("#placeList").innerHTML = PLACES.filter(function(p){ return filter === "all" || p.kind === filter; }).map(function(p){
+    var dl = '';
+    if (p.addr) dl += '<dt>주소</dt><dd>'+p.addr+'</dd>';
+    if (p.dur) dl += '<dt>머무름</dt><dd>'+p.dur+'</dd>';
+    if (p.hours) dl += '<dt>영업</dt><dd class="num">'+p.hours+'</dd>';
+    if (p.price) dl += '<dt>가격</dt><dd>'+p.price+'</dd>';
+    var tc = /여유|대안|선택/.test(p.tag) ? "" : "blue";
+    return '<article class="card place"><div class="meta"><span class="badge '+tc+'">'+p.tag+'</span></div><h3>'+p.n+'</h3><p class="desc">'+p.d+'</p>'
+      + (dl ? '<dl class="kv">'+dl+'</dl>' : '')
+      + '<div class="links">'+p.links.map(function(l){ return linkHtml(l[0],l[1]); }).join("")+'</div></article>';
+  }).join("");
+}
+
+function renderStay(){
+  $("#route").innerHTML = ROUTE.map(function(r, i){ return (i ? ic("i-chev") : "") + '<span>'+r+'</span>'; }).join("");
+  $("#facList").innerHTML = FAC.map(function(f){
+    return '<details class="fac"><summary><span class="floor">'+f.f+'</span><span style="min-width:0"><span class="fac-n">'+f.n+'</span><br><span class="fac-h">'+f.h+'</span></span>'
+      + '<span class="badge '+f.s[1]+'" style="margin-left:auto">'+f.s[0]+'</span><svg class="chev" style="margin-left:4px"><use href="#i-down"/></svg></summary>'
+      + '<div class="dbody">'+f.d+(f.l ? '<div class="links">'+linkHtml("공식 안내", f.l)+'</div>' : '')+'</div></details>';
+  }).join("");
+}
+
+/* 준비물 — 이 폰에 저장 */
+var KEY = "goseong-trip-20261202-v1", checked = {};
+try { (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(function(id){ checked[id] = true; }); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(Object.keys(checked).filter(function(k){ return checked[k]; }))); } catch(e) {} }
+
+function renderChecks(){
+  $("#ckList").innerHTML = CHECK.map(function(g){
+    return '<div class="card"'+(g.id?' id="'+g.id+'"':'')+' style="scroll-margin-top:70px"><div class="ck-h"><h2 class="sec-title" style="font-size:15px">'+g.g+'</h2><span class="ck-n"></span></div>'
+      + g.items.map(function(it){
+        return '<label class="ck"><input type="checkbox" id="ck'+it[0]+'" data-check="'+it[0]+'"'+(checked[it[0]]?' checked':'')+'><span class="box">'+ic("i-check")+'</span><span class="ck-t">'+it[1]+'</span></label>';
+      }).join("") + '</div>';
+  }).join("");
+  updateProgress();
+}
+function updateProgress(){
+  var n = 0; for (var i = 0; i < TOTAL; i++) if (checked[i]) n++;
+  var pct = Math.round(100*n/TOTAL), left = TOTAL - n;
+  $("#pCount").textContent = n+" / "+TOTAL;
+  $("#pPct").textContent = pct+"%";
+  $("#pBar").style.width = pct+"%";
+  $("[role=progressbar]").setAttribute("aria-valuenow", pct);
+  $("#done").hidden = n !== TOTAL;
+  var tb = $("#tbadge"); tb.hidden = left === 0 || Date.now() > TRIP_START + 6*3600e3; tb.textContent = left;
+  $$(".ck-n").forEach(function(el, gi){ var g = CHECK[gi]; el.textContent = g.items.filter(function(it){ return checked[it[0]]; }).length+" / "+g.items.length; });
+}
+document.addEventListener("change", function(e){
+  var t = e.target; if (!t.matches || !t.matches("[data-check]")) return;
+  checked[+t.dataset.check] = t.checked; save(); updateProgress();
+});
+function resetUI(confirming){
+  $("#resetWrap").innerHTML = confirming
+    ? '<p style="font-weight:600">체크한 항목을 모두 지울까요?</p><div class="confirm"><button class="btn btn-primary" id="resetYes" type="button">모두 지우기</button><button class="btn btn-gray" id="resetNo" type="button">취소</button></div>'
+    : '<button class="btn btn-gray block" id="reset" type="button">체크 모두 지우기</button>';
+}
+
+var tt;
+function toast(msg){ var el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove("on"); }, 1800); }
+
+/* 탭 전환 — 탭마다 스크롤 위치를 기억, 같은 탭을 다시 누르면 맨 위로 */
+var VIEWS = ["schedule","places","stay","prep"], cur = null, scrolls = {};
+function show(v){
+  if (VIEWS.indexOf(v) < 0) v = "schedule";
+  if (cur) scrolls[cur] = window.scrollY;
+  VIEWS.forEach(function(id){ $("#"+id).hidden = id !== v; });
+  $$(".tab").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.view === v)); });
+  cur = v;
+  window.scrollTo(0, scrolls[v] || 0);
+  try { history.replaceState(null, "", "#"+v); } catch(e) {}
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("button,a") : null; if (!t) return;
+  if (t.classList.contains("tab")){
+    if (t.dataset.view === cur) window.scrollTo({top:0, behavior:"smooth"}); else show(t.dataset.view);
+  }
+  else if (t.dataset.goto){
+    e.preventDefault(); scrolls[t.dataset.goto] = 0; show(t.dataset.goto);
+    if (t.dataset.anchor){ var a = document.getElementById(t.dataset.anchor); if (a) a.scrollIntoView({block:"start"}); }
+  }
+  else if (t.dataset.day !== undefined){ dayIdx = +t.dataset.day; renderDay(); }
+  else if (t.dataset.dayGoto !== undefined){ dayIdx = +t.dataset.dayGoto; renderDay(); var d = $("#day"); window.scrollTo({top: d.getBoundingClientRect().top + window.scrollY - 70, behavior:"smooth"}); }
+  else if (t.dataset.filter){ filter = t.dataset.filter; renderPlaces(); }
+  else if (t.dataset.copy){
+    var txt = t.dataset.copy;
+    try { navigator.clipboard.writeText(txt).then(function(){ toast(txt+" 복사했어요"); }, function(){ toast("번호를 길게 눌러 복사해 주세요"); }); } catch(err) { toast("번호를 길게 눌러 복사해 주세요"); }
+  }
+  else if (t.id === "reset") resetUI(true);
+  else if (t.id === "resetNo") resetUI(false);
+  else if (t.id === "resetYes"){ checked = {}; save(); renderChecks(); resetUI(false); toast("체크를 모두 지웠어요"); }
+});
+
+renderNow(); renderDay(); renderPlaces(); renderStay(); renderChecks(); resetUI(false);
+show(location.hash.slice(1));
+setInterval(function(){ renderNow(); renderDay(); }, 30000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden){ renderNow(); renderDay(); } });
+
+/* 오프라인 — 산길에서 신호가 없어도 열리게 */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
