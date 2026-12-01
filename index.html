@@ -233,6 +233,25 @@ dl{margin:0}
 .budget b{font-weight:600;font-variant-numeric:tabular-nums}
 .total-n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 12px}
 
+/* 사진 */
+img{max-width:100%}
+img.broken{display:none!important}
+.media{overflow:hidden}
+.now-img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:16/9;object-fit:cover;background:var(--fill)}
+.thumb{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none;background:var(--fill)}
+.ev-row{display:flex;gap:12px;align-items:flex-start}
+.ev-row>div{flex:1;min-width:0}
+.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--fill)}
+.place.has-img{padding:0}
+.place.has-img .pbody{padding:14px 18px 18px}
+.gal{position:relative;margin:-18px -18px 16px}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal-track::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--fill)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gal-n{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:9999px;font-variant-numeric:tabular-nums;pointer-events:none}
+
 .foot{font-size:12px;color:var(--ink-3);padding:4px 4px 0;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:50;white-space:nowrap}
 .toast.on{opacity:1}
@@ -311,7 +330,8 @@ dl{margin:0}
   <!-- 숙소 -->
   <section class="view" id="stay" aria-labelledby="h-stay" hidden>
     <header class="nav"><h1 id="h-stay">숙소</h1></header>
-    <div class="card">
+    <div class="card media">
+      <div class="gal"><div class="gal-track" id="gal"></div><span class="gal-n" id="galN"></span></div>
       <p class="label">그랜드 켄싱턴 설악비치 · 오션 스위트</p>
       <h2 class="sec-title" style="font-size:19px;margin-top:2px">강원 고성군 중앙로 650</h2>
       <p class="sec-sub">일반 켄싱턴리조트와 다른 곳이에요.</p>
@@ -396,7 +416,7 @@ dl{margin:0}
       </ul>
       <p class="sec-sub" style="margin-top:10px">계획용 예산이에요. 유료 관람·조식·수영장은 따로예요.</p>
     </div>
-    <p class="foot">2026년 12월 2일에 정리했어요. 영업시간·요금·예보는 이전에 조사한 내용이라 바뀌었을 수 있어요.</p>
+    <p class="foot">2026년 12월 2일에 정리했어요. 영업시간·요금·예보는 이전에 조사한 내용이라 바뀌었을 수 있어요.<br>사진: 네이버 플레이스 업체 등록 사진, 그랜드 켄싱턴 공식 사진.</p>
   </section>
 </div>
 
@@ -426,17 +446,46 @@ var M = {
   sokchomuseum:NAVER("속초시립박물관"), ayajin:NAVER("아야진해변")
 };
 
+/* 사진 — 네이버 플레이스 업체 등록 사진(네이버 이미지 서버로 크기 조정), 객실은 켄싱턴 공식 사진 */
+var LDB = {
+  hotelMain:"20260707_140/1783413169202z4gW6_JPEG/%BD%C5%B1%D4_%B8%DE%C0%CE_%C5%F5%BD%C3.jpg",
+  hotelNight:"20260707_234/1783413187539vE0J5_JPEG/%C1%B6%B0%A8%B5%B5_%B9%E3_2605.jpg",
+  hotelPool:"20260707_85/17834132278916M3i9_JPEG/%C7%E0%C0%D7%C7%AE%28%C0%DA%B8%A7%29.jpg",
+  hotelOcean:"20260707_71/1783413456753AyTIC_JPEG/%BF%C0%BC%C7_%281%29.jpg",
+  sundubu:"20150831_179/1441029478695qT7Vd_JPEG/156155408336971_0.jpg",
+  baekchon:"20261115_272/1794726829823AVCid_JPEG/IMG_8322.jpg",
+  tacit:"20250727_227/1753543995349QmD9i_JPEG/IMG_2105.jpeg",
+  museumx:"20251201_187/1764595966267gsmww_PNG/11_%BC%AD%B6%F3%BF%EE%B5%E5.png",
+  bauzium:"20210714_278/1626239075881xmCS5_JPEG/6KbrDpdq_xaEFL4n2D8RfAbp.jpg",
+  cheonggan:"20150901_102/1441045612440Qs8NT_JPEG/13491372_0.jpg",
+  market:"20150831_114/1441024521730YrUvE_JPEG/126780514954639_0.jpg",
+  mountain:"20220823_180/1661242794860lk779_JPEG/%B1%B9%B8%B3%BB%EA%BE%C7%B9%DA%B9%B0%B0%FC_%C0%FC%B0%E6.jpg",
+  ayajin:"20150901_73/1441045623330ySm2Y_JPEG/157155537040759_0.jpg"
+};
+var pic = function(key, size){
+  if (key === "room") return "img/ocean-suite.jpg";
+  return "https://search.pstatic.net/common/?type="+(size||"f640_380")+"&src="+encodeURIComponent("https://ldb-phinf.pstatic.net/"+LDB[key]);
+};
+var imgTag = function(key, cls, alt, size, eager){ return '<img class="'+cls+'" src="'+pic(key,size)+'" alt="'+(alt||"")+'"'+(eager?'':' loading="lazy"')+' decoding="async" referrerpolicy="no-referrer">'; };
+var GALLERY = [
+  ["room","오션 스위트 침실 · 켄싱턴 공식 이미지"],
+  ["hotelOcean","오션 타입 객실 · 업체 등록 사진"],
+  ["hotelMain","리조트 전경 · 조감도"],
+  ["hotelNight","밤의 리조트 · 조감도"],
+  ["hotelPool","행잉풀 · 업체 등록 사진"]
+];
+
 var DAYS = [
   { date:2, wx:{t:"흐림", temp:"2° / 12°", s:"강수확률 30% 안팎 · 야외 산책을 먼저"},
     ev:[
       {t:"08:00", n:"광교 출발", d:"휴게소 포함 3시간 반~4시간을 잡았어요. 실시간 내비를 보고 조정해요."},
       {t:"09:30", n:"휴게소", d:"화장실·간식, 아이들 스트레칭. 경로에 있는 곳으로 골라요."},
-      {t:"11:30", n:"김영애할머니순두부", d:"맵지 않은 순두부. 14시에 영업이 끝나요.", b:"점심", map:M.sundubu},
+      {t:"11:30", n:"김영애할머니순두부", d:"맵지 않은 순두부. 14시에 영업이 끝나요.", b:"점심", map:M.sundubu, img:"sundubu"},
       {t:"12:20", n:"미디어아트 체험", k:"opt", d:"둘 중 한 곳만, 60분 안팎. 아이들이 피곤하면 건너뛰어요.", b:"선택",
-        opts:[["뮤지엄엑스",M.museumx],["얼라이브하트",M.alive]]},
-      {t:"13:40", n:"속초관광수산시장", d:"닭강정·오징어순대 등 저녁거리를 포장해요. 냉장 음식은 보냉백에.", map:M.market},
-      {t:"14:30", n:"청간정", k:"opt", d:"날씨와 시간이 괜찮으면 20분 산책. 늦으면 바로 숙소로.", b:"선택", map:M.cheonggan},
-      {t:"15:00", n:"그랜드 켄싱턴 체크인", k:"key", d:"모바일 사원증과 예약번호를 준비해요. 침대 가드·시설 운영·무료 혜택을 물어봐요.", map:M.hotel},
+        opts:[["뮤지엄엑스",M.museumx],["얼라이브하트",M.alive]], img:"museumx"},
+      {t:"13:40", n:"속초관광수산시장", d:"닭강정·오징어순대 등 저녁거리를 포장해요. 냉장 음식은 보냉백에.", map:M.market, img:"market"},
+      {t:"14:30", n:"청간정", k:"opt", d:"날씨와 시간이 괜찮으면 20분 산책. 늦으면 바로 숙소로.", b:"선택", map:M.cheonggan, img:"cheonggan"},
+      {t:"15:00", n:"그랜드 켄싱턴 체크인", k:"key", d:"모바일 사원증과 예약번호를 준비해요. 침대 가드·시설 운영·무료 혜택을 물어봐요.", map:M.hotel, img:"hotelMain"},
       {t:"15:30", n:"오션가든 → 해변 → 패밀리 라운지", d:"해 지기 전에 야외부터. 바람이 세거나 파도가 높으면 해변은 빼요."},
       {t:"16:30", n:"오션피니티 또는 사우나", k:"opt", d:"당일 운영과 법인 혜택이 확인될 때만. 아이들은 고온 사우나에 들어가지 않아요.", b:"선택"},
       {t:"17:30", n:"객실에서 쉬고 목욕", d:"아이들은 미지근한 물로 짧게, 어른이 곁에서 지켜봐요. 자쿠지 제트는 꺼요."},
@@ -445,33 +494,33 @@ var DAYS = [
     ]},
   { date:3, wx:{t:"비 올 수 있음", temp:"9° / 13°", s:"강수량 5mm 안팎 · 실내와 카페 위주"},
     ev:[
-      {t:"07:25", n:"객실에서 일출 보기", d:"흐리면 바다 구경으로 대신해요. 일출 시각은 예상이에요."},
+      {t:"07:25", n:"객실에서 일출 보기", d:"흐리면 바다 구경으로 대신해요. 일출 시각은 예상이에요.", img:"room"},
       {t:"08:00", n:"아침 식사", d:"빵·우유·과일, 또는 로리아 조식(포함인지 확인)."},
       {t:"09:00", n:"객실·부대시설에서 쉬기", d:"부모가 번갈아 사우나를 써도 좋아요."},
       {t:"10:00", n:"막국수 대기 확인", d:"백촌막국수 최신 주소와 원격 줄서기가 되는지 확인해요.", links:[["테이블링","https://www.tabling.co.kr/restaurant/8027"]]},
       {t:"11:00", n:"체크아웃", k:"key", d:"짐을 정리해 차에 실어요.", map:M.hotel},
       {t:"11:20", n:"막국수 점심", d:"백촌 대기가 30분을 넘으면 동루골로 가요.", b:"점심",
-        opts:[["백촌막국수",M.baekchon],["동루골막국수",M.dongrugol]]},
-      {t:"12:30", n:"태시트 TACIT", d:"오션뷰 카페. 라떼와 휘낭시에. 붐비면 포장해요.", b:"카페", map:M.tacit},
-      {t:"13:30", n:"국립산악박물관", d:"실내 전시 40~60분. 나이 제한이 있는 체험은 빼요.", map:M.mountain},
+        opts:[["백촌막국수",M.baekchon],["동루골막국수",M.dongrugol]], img:"baekchon"},
+      {t:"12:30", n:"태시트 TACIT", d:"오션뷰 카페. 라떼와 휘낭시에. 붐비면 포장해요.", b:"카페", map:M.tacit, img:"tacit"},
+      {t:"13:30", n:"국립산악박물관", d:"실내 전시 40~60분. 나이 제한이 있는 체험은 빼요.", map:M.mountain, img:"mountain"},
       {t:"14:40", n:"광교로 출발", d:"산길 비·결빙과 퇴근길 교통을 확인해요."},
       {t:"18:30", n:"집 도착 목표", k:"key", d:"길 상황과 아이들 컨디션에 따라 달라져요."}
     ]}
 ];
 
 var PLACES = [
-  {kind:"food", n:"김영애할머니순두부 본점", tag:"첫째 날 점심", addr:"속초시 원암학사평길 183", hours:"07:00–14:00 · 수·목 영업", price:"국산콩 순두부 13,000원", d:"순한 메뉴라 아이들도 잘 먹어요. 매장 앞에 주차할 수 있다고 안내돼 있어요.", links:[["네이버 지도",M.sundubu]]},
-  {kind:"food", n:"백촌막국수", tag:"둘째 날 점심", addr:"고성군 토성면 동해대로 5264 (새 주소로 조사됨)", hours:"10:00–17:00 · 화·수 휴무", price:"메밀국수 13,000원 · 편육 소 25,000원", d:"이전했다는 정보가 있어요. 원격 줄서기가 되는지 다시 확인해요.", links:[["네이버 지도",M.baekchon],["테이블링","https://www.tabling.co.kr/restaurant/8027"],["새 매장 검색",NAVER("백촌막국수 아야진점")]]},
+  {kind:"food", img:"sundubu", n:"김영애할머니순두부 본점", tag:"첫째 날 점심", addr:"속초시 원암학사평길 183", hours:"07:00–14:00 · 수·목 영업", price:"국산콩 순두부 13,000원", d:"순한 메뉴라 아이들도 잘 먹어요. 매장 앞에 주차할 수 있다고 안내돼 있어요.", links:[["네이버 지도",M.sundubu]]},
+  {kind:"food", img:"baekchon", n:"백촌막국수", tag:"둘째 날 점심", addr:"고성군 토성면 동해대로 5264 (새 주소로 조사됨)", hours:"10:00–17:00 · 화·수 휴무", price:"메밀국수 13,000원 · 편육 소 25,000원", d:"이전했다는 정보가 있어요. 원격 줄서기가 되는지 다시 확인해요.", links:[["네이버 지도",M.baekchon],["테이블링","https://www.tabling.co.kr/restaurant/8027"],["새 매장 검색",NAVER("백촌막국수 아야진점")]]},
   {kind:"food", n:"동루골막국수", tag:"둘째 날 대안", addr:"고성군 성대로 188", hours:"10:00–17:00 · 수·목 영업", price:"막국수 12,000원 · 수육 30,000원 · 메밀전병", d:"전용 주차장이 있다고 안내돼 있어요.", links:[["네이버 지도",M.dongrugol]]},
-  {kind:"food", n:"태시트 TACIT", tag:"둘째 날 카페", addr:"고성 청간해변 근처", hours:"10:00–18:30", price:"태시트 라떼 약 6,000원 · 휘낭시에 약 3,000원", d:"주차와 좌석은 가서 확인해요.", links:[["네이버 지도",M.tacit]]},
-  {kind:"in", n:"뮤지엄엑스", tag:"첫째 날 선택", dur:"실내 · 60~90분", hours:"10:00–18:00", price:"성인 23,000원 · 소인 19,000원 (어린이 나이 기준 확인)", d:"직접 움직이며 보는 미디어아트 전시.", links:[["네이버 지도",M.museumx],["공식 안내","https://www.museumx.co.kr/info"]]},
+  {kind:"food", img:"tacit", n:"태시트 TACIT", tag:"둘째 날 카페", addr:"고성 청간해변 근처", hours:"10:00–18:30", price:"태시트 라떼 약 6,000원 · 휘낭시에 약 3,000원", d:"주차와 좌석은 가서 확인해요.", links:[["네이버 지도",M.tacit]]},
+  {kind:"in", img:"museumx", n:"뮤지엄엑스", tag:"첫째 날 선택", dur:"실내 · 60~90분", hours:"10:00–18:00", price:"성인 23,000원 · 소인 19,000원 (어린이 나이 기준 확인)", d:"직접 움직이며 보는 미디어아트 전시.", links:[["네이버 지도",M.museumx],["공식 안내","https://www.museumx.co.kr/info"]]},
   {kind:"in", n:"얼라이브하트", tag:"첫째 날 선택", dur:"실내 · 60분", hours:"10:00–18:00", price:"1인 12,000원", d:"착시 사진 체험. 순두부집 근처예요. 다이나믹메이즈는 키·나이 제한을 확인해요.", links:[["네이버 지도",M.alive]]},
-  {kind:"in", n:"국립산악박물관", tag:"둘째 날", dur:"실내 · 40~60분", hours:"09:00–18:00 · 월요일 휴관", price:"관람·주차 무료", d:"아이들은 일반 전시 위주로. 고산체험은 10세 이상이라 이번엔 빼요.", links:[["네이버 지도",M.mountain]]},
-  {kind:"in", n:"바우지움 조각미술관", tag:"여유 있으면", dur:"실내외 · 60분", hours:"10:00–18:00", price:"성인 13,000원 · 36개월 이상 유아 5,000원", d:"건축·조각·정원을 함께 보는 곳.", links:[["네이버 지도",M.bauzium],["공식 안내","https://www.bauzium.co.kr/blank-8"]]},
+  {kind:"in", img:"mountain", n:"국립산악박물관", tag:"둘째 날", dur:"실내 · 40~60분", hours:"09:00–18:00 · 월요일 휴관", price:"관람·주차 무료", d:"아이들은 일반 전시 위주로. 고산체험은 10세 이상이라 이번엔 빼요.", links:[["네이버 지도",M.mountain]]},
+  {kind:"in", img:"bauzium", n:"바우지움 조각미술관", tag:"여유 있으면", dur:"실내외 · 60분", hours:"10:00–18:00", price:"성인 13,000원 · 36개월 이상 유아 5,000원", d:"건축·조각·정원을 함께 보는 곳.", links:[["네이버 지도",M.bauzium],["공식 안내","https://www.bauzium.co.kr/blank-8"]]},
   {kind:"in", n:"속초시립박물관", tag:"여유 있으면", dur:"실내외 · 60분", hours:"동절기 09:00–17:00", d:"실향민문화촌, 옛 속초역, 전통 가옥.", links:[["네이버 지도",M.sokchomuseum]]},
-  {kind:"in", n:"속초관광수산시장", tag:"첫째 날", dur:"실내외 · 30~40분", d:"저녁거리 포장. 주차와 붐비는 시간을 고려해요.", links:[["네이버 지도",M.market]]},
-  {kind:"out", n:"청간정", tag:"첫째 날 선택", dur:"야외 · 20~30분", price:"무료 · 공영주차장", d:"동해 전망과 소나무. 계단이 있고 바람이 세니 조심해요.", links:[["네이버 지도",M.cheonggan]]},
-  {kind:"out", n:"아야진해변", tag:"여유 있으면", dur:"야외 · 20~30분", d:"가족사진, 짧은 산책. 파도가 높은 날은 물가와 방파제에 가지 않아요.", links:[["네이버 지도",M.ayajin]]}
+  {kind:"in", img:"market", n:"속초관광수산시장", tag:"첫째 날", dur:"실내외 · 30~40분", d:"저녁거리 포장. 주차와 붐비는 시간을 고려해요.", links:[["네이버 지도",M.market]]},
+  {kind:"out", img:"cheonggan", n:"청간정", tag:"첫째 날 선택", dur:"야외 · 20~30분", price:"무료 · 공영주차장", d:"동해 전망과 소나무. 계단이 있고 바람이 세니 조심해요.", links:[["네이버 지도",M.cheonggan]]},
+  {kind:"out", img:"ayajin", n:"아야진해변", tag:"여유 있으면", dur:"야외 · 20~30분", d:"가족사진, 짧은 산책. 파도가 높은 날은 물가와 방파제에 가지 않아요.", links:[["네이버 지도",M.ayajin]]}
 ];
 
 var ROUTE = ["프런트","객실","2F 오션가든","해변","1F 패밀리 라운지","운영 중인 풀·사우나","객실에서 저녁"];
@@ -527,7 +576,8 @@ function current(now){
 function renderNow(){
   var now = Date.now(), el = $("#now"), c = current(now), h;
   if (now < TRIP_START){
-    h = '<p class="now-k"><span class="dot idle"></span>출발까지</p>'
+    h = imgTag("hotelMain","now-img","오늘 묵을 그랜드 켄싱턴 설악비치",null,true)
+      + '<p class="now-k"><span class="dot idle"></span>출발까지</p>'
       + '<p class="now-t num">'+span(TRIP_START-now)+'</p>'
       + '<p class="now-d">12월 2일(수) 08:00 광교에서 출발해요. 첫 식사는 11:30 김영애할머니순두부예요.</p>'
       + '<div class="now-actions"><button class="btn btn-primary" data-goto="prep">준비물 체크하기</button><button class="btn btn-gray" data-day-goto="0">첫째 날 일정</button></div>';
@@ -535,7 +585,9 @@ function renderNow(){
     h = '<p class="now-k"><span class="dot idle"></span>12월 3일 저녁</p><p class="now-t">여행이 끝났어요</p><p class="now-d">고성·속초 1박 2일, 수고 많았어요.</p>';
   } else {
     var cur = c.cur, nx = c.next, go = (nx && nx.map) ? nx : (cur.map ? cur : null);
-    h = '<p class="now-k"><span class="dot"></span>지금 · '+cur.t+'</p><p class="now-t">'+cur.n+'</p><p class="now-d">'+cur.d+'</p>';
+    var shot = (go && go.img) ? go : (cur.img ? cur : null);
+    h = (shot ? imgTag(shot.img,"now-img",shot.n,null,true) : '')
+      + '<p class="now-k"><span class="dot"></span>지금 · '+cur.t+'</p><p class="now-t">'+cur.n+'</p><p class="now-d">'+cur.d+'</p>';
     if (nx) h += '<div class="next"><span class="label">다음</span><b>'+nx.t+' '+nx.n+'</b><span class="when">'+span(nx.ms-now)+' 뒤</span></div>';
     h += '<div class="now-actions">'
       + (go ? '<a class="btn btn-primary" href="'+go.map+'" target="_blank" rel="noopener">'+(go===nx?'다음 장소 지도':'지도 열기')+'</a>' : '')
@@ -554,10 +606,12 @@ function renderDay(){
     if (e.k) cls.push(e.k);
     var isCur = c.cur === e && now <= TRIP_END + 3*3600e3;
     if (isCur) cls.push("cur"); else if (c.cur && e.ms < c.cur.ms) cls.push("past");
-    h += '<li class="'+cls.join(" ")+'"><time>'+e.t+'</time><span class="rail"><i></i></span><div class="ev-b"><div class="ev-h"><h3>'+e.n+'</h3>'
+    var head = '<div class="ev-h"><h3>'+e.n+'</h3>'
       + (e.b ? '<span class="badge'+(e.k==="opt"?" dim":"")+'">'+e.b+'</span>' : '')
       + (isCur ? '<span class="badge green">지금</span>' : '')
       + '</div><p>'+e.d+'</p>';
+    if (e.img) head = '<div class="ev-row"><div>'+head+'</div>'+imgTag(e.img,"thumb",e.n,"f180_180")+'</div>';
+    h += '<li class="'+cls.join(" ")+'"><time>'+e.t+'</time><span class="rail"><i></i></span><div class="ev-b">'+head;
     if (e.opts) h += '<div class="opts">'+e.opts.map(function(o){ return '<div class="optrow"><span>'+o[0]+'</span>'+linkHtml("지도",o[1])+'</div>'; }).join("")+'</div>';
     var ls = (e.map ? [["지도",e.map]] : []).concat(e.links||[]);
     if (ls.length) h += '<div class="links">'+ls.map(function(l){ return linkHtml(l[0],l[1]); }).join("")+'</div>';
@@ -577,13 +631,19 @@ function renderPlaces(){
     if (p.hours) dl += '<dt>영업</dt><dd class="num">'+p.hours+'</dd>';
     if (p.price) dl += '<dt>가격</dt><dd>'+p.price+'</dd>';
     var tc = /여유|대안|선택/.test(p.tag) ? "" : "blue";
-    return '<article class="card place"><div class="meta"><span class="badge '+tc+'">'+p.tag+'</span></div><h3>'+p.n+'</h3><p class="desc">'+p.d+'</p>'
+    var body = '<div class="meta"><span class="badge '+tc+'">'+p.tag+'</span></div><h3>'+p.n+'</h3><p class="desc">'+p.d+'</p>'
       + (dl ? '<dl class="kv">'+dl+'</dl>' : '')
-      + '<div class="links">'+p.links.map(function(l){ return linkHtml(l[0],l[1]); }).join("")+'</div></article>';
+      + '<div class="links">'+p.links.map(function(l){ return linkHtml(l[0],l[1]); }).join("")+'</div>';
+    if (!p.img) return '<article class="card place">'+body+'</article>';
+    return '<article class="card place media has-img"><a href="'+p.links[0][1]+'" target="_blank" rel="noopener" aria-label="'+p.n+' 지도">'+imgTag(p.img,"cover",p.n)+'</a><div class="pbody">'+body+'</div></article>';
   }).join("");
 }
 
 function renderStay(){
+  var tr = $("#gal"), gn = $("#galN");
+  tr.innerHTML = GALLERY.map(function(g, i){ return '<figure>'+imgTag(g[0],"",g[1],"w750",i===0)+'<figcaption>'+g[1]+'</figcaption></figure>'; }).join("");
+  var upd = function(){ gn.textContent = (Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) + 1)+" / "+GALLERY.length; };
+  tr.addEventListener("scroll", upd, {passive:true}); upd();
   $("#route").innerHTML = ROUTE.map(function(r, i){ return (i ? ic("i-chev") : "") + '<span>'+r+'</span>'; }).join("");
   $("#facList").innerHTML = FAC.map(function(f){
     return '<details class="fac"><summary><span class="floor">'+f.f+'</span><span style="min-width:0"><span class="fac-n">'+f.n+'</span><br><span class="fac-h">'+f.h+'</span></span>'
@@ -668,7 +728,16 @@ show(location.hash.slice(1));
 setInterval(function(){ renderNow(); renderDay(); }, 30000);
 document.addEventListener("visibilitychange", function(){ if (!document.hidden){ renderNow(); renderDay(); } });
 
-/* 오프라인 — 산길에서 신호가 없어도 열리게 */
+document.addEventListener("error", function(e){ if (e.target && e.target.tagName === "IMG") e.target.classList.add("broken"); }, true);
+
+/* 오프라인 — 산길에서 신호가 없어도 열리게. 사진도 미리 받아 둬요 */
+if ("caches" in window && location.protocol === "https:") {
+  var urls = [];
+  Object.keys(LDB).forEach(function(k){ urls.push(pic(k), pic(k,"f180_180"), pic(k,"w750")); });
+  caches.open("goseong-img-v1").then(function(c){
+    urls.forEach(function(u){ c.match(u).then(function(hit){ if (!hit) fetch(u, {mode:"no-cors", referrerPolicy:"no-referrer"}).then(function(r){ return c.put(u, r); }).catch(function(){}); }); });
+  }).catch(function(){});
+}
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>
